@@ -417,7 +417,11 @@ export class TokenCache extends TokenMapping<Token> {
 
   // This should be used sparingly/never... use addresses instead.
   // Excludes wrapped tokens
-  findBySymbol(chain: Chain, symbol: string): Token | undefined {
+  findBySymbol(
+    chain: Chain,
+    symbol: string,
+    opts?: { preferBuiltin?: boolean },
+  ): Token | undefined {
     const chainOverrides = config.ui?.tokenNameOverrides?.[chain];
     const lowerCaseSymbol = symbol.toLowerCase();
 
@@ -435,6 +439,13 @@ export class TokenCache extends TokenMapping<Token> {
       matching = matching.filter((t) => {
         return !t.isTokenBridgeWrappedToken;
       });
+    }
+
+    if (opts?.preferBuiltin && matching.length > 1) {
+      // Only for picking defaults. Lookups of past transactions must stay
+      // unresolved when ambiguous, or they could show the wrong asset.
+      const builtin = matching.filter((t) => t.isBuiltin);
+      if (builtin.length === 1) return builtin[0];
     }
 
     if (matching.length === 1) {

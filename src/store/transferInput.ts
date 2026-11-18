@@ -109,14 +109,29 @@ function getInitialState(): TransferInputState {
   const fromToken = source?.token;
   const toChain = useSaved ? savedTo : destination?.chain;
   const toToken = destination?.token;
-  const fromTokenTuple =
-    fromToken && fromChain
-      ? config.tokens.findByAddressOrSymbol(fromChain, fromToken)?.tuple
+  // Default tokens belong to the default chains. If a saved chain replaced the
+  // default one, fall back to the default token's symbol on the saved chain.
+  const resolveToken = (
+    chain: Chain | undefined,
+    defaultChain: Chain | undefined,
+    addressOrSymbol: string | undefined,
+  ) => {
+    if (!chain || !addressOrSymbol) return undefined;
+    const direct = config.tokens.findByAddressOrSymbol(chain, addressOrSymbol);
+    if (direct) return direct.tuple;
+    if (!defaultChain || defaultChain === chain) return undefined;
+    const original = config.tokens.findByAddressOrSymbol(
+      defaultChain,
+      addressOrSymbol,
+    );
+    return original
+      ? config.tokens.findBySymbol(chain, original.symbol, {
+          preferBuiltin: true,
+        })?.tuple
       : undefined;
-  const toTokenTuple =
-    toToken && toChain
-      ? config.tokens.findByAddressOrSymbol(toChain, toToken)?.tuple
-      : undefined;
+  };
+  const fromTokenTuple = resolveToken(fromChain, source?.chain, fromToken);
+  const toTokenTuple = resolveToken(toChain, destination?.chain, toToken);
 
   return {
     showValidationState: false,
