@@ -9,7 +9,7 @@ const LIB_DIR = join(import.meta.dirname, '..', 'dist');
 const PREFIX = (
   process.argv[2] ??
   process.env.BLOB_PREFIX ??
-  'wormhole-connect'
+  'wormhole-connect@scallop'
 ).replace(/^\/+|\/+$/g, '');
 const CONCURRENCY = 8;
 
