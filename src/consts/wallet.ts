@@ -335,6 +335,7 @@ export const SANCTIONED_WALLETS = Object.freeze(
     'TVn4q7L4fKEPbygi7UHq1CKfZxtbeuMV5q',
     'TVNyvx2astt2AB1Us67ENjfMZeEXZeiuu6',
     'TVttWTHTCU9kULP51m9BaHpmCW8H1BJJNQ',
+    'TVwLtgUXyDhmcSoQ9x2z9QSua41f8mDFvU',
     'TW5NEaaoPHXC1rt5PaYgG474gQ49oiZ2F5',
     'TW5tokvhEfrb77z98Rc8HqbkzQJ6sxYtGX',
     'TWBAPzpPiZarfVsY2BLXeaLhNHurn4wkWG',
